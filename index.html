@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmartSecure Home Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="dashboard-header">
+        <h1>SmartSecure Home</h1>
+        <p>Monitor your home and take remote action instantly.</p>
+      </header>
+
+      <section class="card" aria-labelledby="device-status-title">
+        <h2 id="device-status-title">Device Status</h2>
+        <div class="status-grid">
+          <article class="status-item" id="lights-status" data-state="on">
+            <h3>Lights</h3>
+            <p class="state-label">ON</p>
+          </article>
+          <article class="status-item" id="fan-status" data-state="on">
+            <h3>Fan</h3>
+            <p class="state-label">ON</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="alerts-title">
+        <h2 id="alerts-title">Security Alerts</h2>
+        <ul id="alerts-list" class="alerts-list" aria-live="polite"></ul>
+        <form id="alert-form" class="alert-form">
+          <label for="alert-type">Trigger alert</label>
+          <div class="alert-controls">
+            <select id="alert-type" name="alertType">
+              <option value="Door forced">Door forced</option>
+              <option value="Window broken">Window broken</option>
+            </select>
+            <button id="add-alert" type="submit">Add Alert</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="remote-control-title">
+        <h2 id="remote-control-title">Remote Control</h2>
+        <div class="control-grid">
+          <button type="button" id="lights-off-btn">Turn OFF Lights</button>
+          <button type="button" id="fan-off-btn">Turn OFF Fan</button>
+          <button type="button" id="all-reset-btn" class="secondary">Restore Defaults</button>
+        </div>
+      </section>
+
+
+      <section class="panel" aria-labelledby="notifications-title">
+        <h2 id="notifications-title">Owner Notifications</h2>
+        <p>
+          Notification permission:
+          <span id="permissionState">Checking...</span>
+        </p>
+        <button id="enableNotificationsBtn" type="button">Enable Browser Notifications</button>
+        <ul id="notificationLog" class="notification-log"></ul>
+      </section>
+      <section class="panel" aria-labelledby="notifications-title">
+        <div class="panel-header">
+          <h2 id="notifications-title">Owner Notifications</h2>
+        </div>
+        <div id="notification-banner" class="notification-banner" hidden>
+          New notification sent to owner.
+        </div>
+        <ul id="notification-list" class="list"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
